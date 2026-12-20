@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="aad5ba62e451">
+<meta name="build" content="bdeaa14222fc">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#141a3a">
+<meta name="theme-color" content="#5c6bc0">
 <title>Đèn Lồng Gương – Phố Cổ Về Đêm</title>
 <meta name="description" content="Game trí tuệ: xoay những tấm gương đồng để dẫn ánh đèn dầu thắp sáng hết đèn lồng lụa trong phố cổ. Chơi bằng bàn tay qua camera (MediaPipe) hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#f2a900; --c1:#2a1f3d; --c2:#141a3a; --bd:#0a0d1f; --pill:rgba(20,26,58,.78); }
+  :root { --a:#f2a900; --c1:#5e35b1; --c2:#4527a0; --bd:#1a0f4d; --pill:rgba(69,39,160,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#141a3a; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#5c6bc0; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -676,7 +676,7 @@ const cxy = c => [OX + (c.x + 0.5) * S, OY + (c.y + 0.5) * S];
 const INK = '#1b1530';
 function buildBg() {
   bgCv = mkCanvas(W * DPR, H * DPR); const g = bgCv.getContext('2d'); g.scale(DPR, DPR);
-  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#2b2d6e'); sky.addColorStop(0.55, '#3d3480'); sky.addColorStop(1, '#4a3478'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#3f51b5'); sky.addColorStop(0.55, '#5c6bc0'); sky.addColorStop(1, '#7e57c2'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
   const R = mulberry(77); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,240,${R() * 0.6})`; g.fillRect(R() * W, R() * H * 0.35, 1.3, 1.3); }
   g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(W * 0.84, H * 0.1, Math.max(18, 26 * U), 0, TAU); g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(246,237,200,0.08)'; g.beginPath(); g.arc(W * 0.84, H * 0.1, 60 * U, 0, TAU); g.fill();
   // dãy nhà phố cổ: tường vàng, mái ngói âm dương, cửa gỗ
@@ -751,7 +751,7 @@ const GAME = {
     if (ctlMode === 'camera') GAME.move(ptr.x, ptr.y); if (amb) amb.gain.setTargetAtTime(app === 'play' ? 0.025 : 0, AC.currentTime, 0.3);
     if (ok() && Math.random() < dt * 0.5) { const tt = AC.currentTime; for (let i = 0; i < 4; i++) osc('sine', 4400, tt + i * 0.05, 0.03, 0.008); } },
   draw(c, t) {
-    if (!lv) { c.fillStyle = '#141a3a'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
+    if (!lv) { c.fillStyle = '#5c6bc0'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
     // gợn sóng sông + hoa đăng
     const ry = Math.min(H - 10, OY + lv.rows * S + S * 0.9); c.strokeStyle = 'rgba(255,200,120,0.18)'; c.lineWidth = 1.5; for (let i = 0; i < 14; i++) { const yy = ry + 8 + i * 7, xx = (i * 137 + t * 12 * (i % 2 ? 1 : -1)) % W; c.beginPath(); c.moveTo((xx + W) % W, yy); c.lineTo((xx + W) % W + 40, yy); c.stroke(); }
     for (const s of srcs) drawLamp(c, s, t);
