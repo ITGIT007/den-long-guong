@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="c5da0636d4f1">
+<meta name="build" content="8bf83d5c2a4d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#5c6bc0">
 <title>Đèn Lồng Gương – Phố Cổ Về Đêm</title>
@@ -754,7 +754,11 @@ const sfx = {
 };
 let amb = null; function ambient() { if (!AC || amb || !ok()) return; const s0 = AC.createBufferSource(); s0.buffer = noiseBuf; s0.loop = true; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.4; const g = AC.createGain(); g.gain.value = 0.025; s0.connect(f); f.connect(g); g.connect(sfxBus); s0.start(); amb = g; }
 
+// gợi ý: gương sai đầu tiên mà tia sáng đang chạm vào
+function hintMirror() { const bad = c => c && c.t === 'M' && !c.decoy && c.m !== c.sol; for (const b of beams) for (const [x, y] of b.pts) if (bad(at(x, y))) return at(x, y); return grid.find(bad) || null; }
+if (!kitSfx.hover) kitSfx.hover = () => { if (ok()) osc('sine', 900, AC.currentTime, 0.04, 0.02); };
 const GAME = {
+  hint() { const c = !won && hintMirror(); if (!c) return 'Đèn sáng hết rồi!'; const left = grid.filter(q => q.t === 'M' && !q.decoy && q.m !== q.sol).length; return [{ from: () => cxy(c), kind: 'tap', text: `💡 Xoay tấm gương này để tia sáng rẽ đúng hướng (còn ${left} gương cần xoay)` }]; },
   id: 'dlg', amb: 'night', tutorial: () => { const c = grid.find(q => q.t === 'M' && q.m !== q.sol) || grid.find(q => q.t === 'M'); return c ? [{ from: () => cxy(c), kind: 'tap', text: '👆 Chạm vào tấm gương đồng để xoay – dẫn tia sáng tới đèn lồng cùng màu' }] : []; }, title: '🏮 ĐÈN LỒNG GƯƠNG', hands: 1, tempo: 70, player: 'Người thắp đèn', boardTitle: 'Tổng điểm các màn', fmt: s => s + ' điểm',
   camHint: '☝️ Ngón trỏ chỉ vào gương · 🤏 chụm tay để xoay gương',
   menu() { let cur = 0; while (cur < LEVELS.length - 1 && prog.stars[cur]) cur++; GAME.sel = cur; let tot = 0, cnt = 0; for (const k in prog.stars) { tot += prog.stars[k]; cnt++; }
